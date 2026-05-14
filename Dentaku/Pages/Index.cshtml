@@ -1,0 +1,37 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h2>簡単電卓</h2>
+
+<form method="post">
+    <span> Num1 </span>
+    <input type="number" asp-for="Num1" step="any" />
+    <br /><br />
+    <span> Num2 </span>
+    <input type="number" asp-for="Num2" step="any" />
+    <br /><br />
+
+    <!-- asp-page-handlerを使って、C#の特定のメソッドを呼び出す -->
+    <button type="submit" asp-page-handler="Add">＋</button>
+    <button type="submit" asp-page-handler="Sub">－</button>
+    <button type="submit" asp-page-handler="Mul">×</button>
+    <button type="submit" asp-page-handler="Div">÷</button>
+    <button type="submit" asp-page-handler="Clear">C</button>
+</form>
+
+@if (Model.ShowResult)
+{
+    @if (Model.Err)
+    {
+        <h3 style="color: red;">計算結果：@Model.Answer</h3>
+    }
+    else
+    {
+        <h3 style="color: red;">0では割れません</h3>
+    }
+
+}
+
